@@ -9,6 +9,7 @@ from app.config.settings import settings
 from app.logging.config import setup_logging, get_logger
 from app.middleware.request_logging import RequestLoggingMiddleware
 from app.middleware.processing_time import ProcessingTimeMiddleware
+from app.api.router import api_router
 
 
 logger = get_logger(__name__)
@@ -84,8 +85,9 @@ def create_app() -> FastAPI:
     # Custom middleware for processing time
     app.add_middleware(ProcessingTimeMiddleware)
     
-    # Include routers (will be added in later milestones)
-    # app.include_router(auth_router, prefix="/api/v1/auth", tags=["Authentication"])
+    # Include routers
+    app.include_router(api_router, prefix="/api/v1")
+    
     # app.include_router(documents_router, prefix="/api/v1/documents", tags=["Documents"])
     # app.include_router(chat_router, prefix="/api/v1/chat", tags=["Chat"])
     # app.include_router(agent_router, prefix="/api/v1/agent", tags=["Agent"])
